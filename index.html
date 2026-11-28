@@ -59,6 +59,40 @@ section{position:relative;padding:18vh 7vw;min-height:100vh;display:flex;flex-di
 .carta b{font-style:normal;color:var(--oro)}
 .carta .mano{font-size:1.7em;display:block;margin-bottom:1rem;font-style:normal}
 
+/* JUNTAS */
+#juntas{background:#14102a}
+#juntas h2{font-size:clamp(2.3rem,9vw,4.3rem);margin:.6rem 0 2rem}
+#juntas h2 em{font-style:normal;color:#9b7bff}
+#juntas p{max-width:34rem;font-size:1.08rem}
+#juntas b{color:#b89bff}
+.plano{position:relative;width:min(92vw,560px);margin-bottom:2rem;border:1px solid #f0c46a44;border-radius:6px;background:#0d0a1f}
+#plano{width:100%;display:block}
+.etq{position:absolute;top:.6rem;background:#0d0a1fdd;padding:.1rem .4rem;border-radius:3px;z-index:1;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+.izq{left:.8rem;color:#b89bff}.der{right:.8rem;color:var(--oro)}
+#plano .traza{stroke-dasharray:var(--l);stroke-dashoffset:var(--l);transition:stroke-dashoffset 2.6s cubic-bezier(.5,0,.2,1)}
+#plano.vivo .traza{stroke-dashoffset:0}
+#plano .punto{opacity:0;transform-box:fill-box;transform-origin:center;transform:scale(0);transition:.6s cubic-bezier(.3,1.6,.5,1)}
+#plano.vivo .punto{opacity:1;transform:scale(1)}
+
+/* CARTA */
+#carta{background:repeating-linear-gradient(100deg,#ece7d8 0 22px,#e5dfcd 22px 24px);color:#2a1950}
+#carta h2{font-size:clamp(2.2rem,8vw,4rem);color:#5a2fc9}
+.tarjeta{width:min(80vw,380px);aspect-ratio:3/4;margin-top:2rem;border:0;background:none;cursor:pointer;perspective:1200px;position:relative;font:inherit;color:inherit}
+.cara{position:absolute;inset:0;backface-visibility:hidden;border-radius:6px;overflow:hidden;box-shadow:0 25px 50px #2a195055;transition:transform 1s cubic-bezier(.4,.2,.2,1)}
+.frente img{width:100%;height:100%;object-fit:cover;display:block}
+.dorso{background:#f4f0e4;transform:rotateY(180deg);display:flex;flex-direction:column;justify-content:center;gap:1rem;padding:2rem;
+  font-family:Fraunces,serif;font-style:italic;font-size:1.15rem;border:2px solid #6a3fe0}
+.tarjeta.vuelta .frente{transform:rotateY(-180deg)}
+.tarjeta.vuelta .dorso{transform:rotateY(0)}
+#carta .mano{color:#6a3fe0}
+
+/* TÚ Y YO */
+#tuyyo{background:radial-gradient(ellipse at 50% 30%,#1a2a4a,#0b0d1c 70%)}
+#tuyyo h2{font-size:clamp(2.6rem,10vw,5rem)}
+.polaroid{background:#f6ead2;padding:14px 14px 0;margin-top:2.5rem;width:min(84vw,420px);transform:rotate(2deg);box-shadow:0 30px 70px #000b}
+.polaroid img{width:100%;display:block}
+.polaroid figcaption{color:#3a2a6a;font-size:1.6rem;padding:.7rem 0 1rem}
+
 /* GALERÍA */
 #arte{background:linear-gradient(180deg,#1d120a,#2b1709)}
 .marco{position:relative;width:min(92vw,560px);margin-top:2.5rem;border-radius:4px;overflow:hidden;
@@ -153,6 +187,34 @@ footer{padding:6vh 7vw 8vh;text-align:center;font-size:.85rem;opacity:.55}
   </div>
 </section>
 
+<!-- LO MEJOR DE AMBAS -->
+<section id="juntas">
+  <span class="mano aparece" style="font-size:1.6rem">cuando planeábamos las clases…</span>
+  <h2 class="aparece">Tu caos creativo<br><em>+</em> mi estructura</h2>
+  <div class="plano aparece">
+    <svg id="plano" viewBox="0 0 400 300" aria-label="Líneas rectas técnicas y líneas onduladas de color que se unen"></svg>
+    <div class="etq izq">tus ideas</div><div class="etq der">mi técnica</div>
+  </div>
+  <p class="aparece">Escuchar tus ideas fue increíble. Tú llegabas con mundos enteros en la cabeza;
+    yo con listas, tiempos y pasos. Y en vez de chocar, <b>encajamos</b>:
+    unimos lo mejor de cada une y salió algo que ninguna de las dos partes habría logrado sola.</p>
+  <p class="mano aparece" style="font-size:1.5rem;margin-top:1rem">Fue perfecto.</p>
+</section>
+
+<!-- LA CARTA -->
+<section id="carta">
+  <h2 class="aparece">La carta que me diste</h2>
+  <p class="aparece">Tócala para darle la vuelta.</p>
+  <button class="tarjeta aparece" id="tarjeta" aria-label="Dar la vuelta a la carta">
+    <div class="cara frente"><img src="img/carta-nel.jpg" alt="Carta dibujada por Nel: líneas moradas que fluyen con círculos como ojos"></div>
+    <div class="cara dorso">
+      <p>La guardo como se guarda un pedacito de alguien.</p>
+      <p>Esas líneas que fluyen y esos círculos que miran son tú: movimiento, raíz y mirada.</p>
+      <p class="mano" style="font-size:1.6rem">Gracias por dármela.</p>
+    </div>
+  </button>
+</section>
+
 <!-- GALERÍA -->
 <section id="arte">
   <h2 class="aparece">Tu universo</h2>
@@ -160,6 +222,15 @@ footer{padding:6vh 7vw 8vh;text-align:center;font-size:.85rem;opacity:.55}
     <img src="img/arte-nel.jpg" alt="Obras de Nel apoyadas en una pared de ladrillo, con su sombra bailando al lado" loading="lazy">
   </div>
   <p class="mano aparece">Hasta tu sombra baila cuando estás cerca de tu arte.</p>
+</section>
+
+<!-- TÚ Y YO -->
+<section id="tuyyo">
+  <h2 class="aparece">Tú y yo</h2>
+  <figure class="polaroid aparece">
+    <img src="img/nosotras.jpg" alt="Selfie de Nel y yo sonriendo de noche entre la multitud" loading="lazy">
+    <figcaption class="mano">una noche llena de luces… y de nosotres</figcaption>
+  </figure>
 </section>
 
 <!-- LIENZO -->
@@ -256,9 +327,30 @@ for(let i=0;i<14;i++){let x=100,y=300,d=`M${x} ${y}`;for(let k=0;k<5;k++){x+=(Ma
 [[-1],[1]].forEach(([s])=>{el('path',{d:`M${100+s*30} 230 q ${s*35} 12 ${s*70} -4`,stroke:'#f0c46a','stroke-width':2,fill:'none',class:'op'},arbol);
   for(let i=0;i<9;i++){const x=100+s*(40+i*4);el('line',{x1:x,y1:234-(i%3),x2:x+s*2,y2:244,stroke:'#f0c46a','stroke-width':1.2,class:'op'},arbol)}});
 
+/* ---- Plano: técnica + creatividad ---- */
+const pl=document.getElementById('plano');
+for(let x=20;x<=380;x+=20)el('line',{x1:x,y1:0,x2:x,y2:300,stroke:'#f0c46a',opacity:.12},pl);
+for(let y=20;y<=280;y+=20)el('line',{x1:0,y1:y,x2:400,y2:y,stroke:'#f0c46a',opacity:.12},pl);
+// lo técnico: rectas y círculos exactos (derecha)
+[[200,60,380,60],[200,150,380,150],[200,240,380,240],[290,20,290,280]].forEach(([a,b,c,d],i)=>{
+  const p=el('path',{d:`M${a} ${b}L${c} ${d}`,stroke:'#f0c46a','stroke-width':1.6,fill:'none',class:'traza'},pl);
+  p.style.setProperty('--l',p.getTotalLength());p.style.transitionDelay=i*.2+'s'});
+[[340,105],[250,195]].forEach(([x,y])=>{const c=el('circle',{cx:x,cy:y,r:22,stroke:'#f0c46a','stroke-width':1.6,fill:'none',class:'traza'},pl);c.style.setProperty('--l',140)});
+// lo creativo: ondas moradas como su carta (izquierda → cruzan todo)
+for(let i=0;i<7;i++){let d=`M${10+i*12} 0`;for(let y=0;y<=300;y+=50){const x=10+i*12+Math.sin(y/45+i)*14+y/300*(160+i*18);d+=` S ${x-10} ${y-25} ${x} ${y}`}
+  const p=el('path',{d,stroke:i%2?'#6a3fe0':'#9b7bff','stroke-width':i%3?2:3,fill:'none','stroke-linecap':'round',class:'traza'},pl);
+  p.style.setProperty('--l',p.getTotalLength());p.style.transitionDelay=(.4+i*.15)+'s'}
+[[60,70,10],[110,190,12],[40,250,9],[200,150,18],[290,60,9],[340,240,11]].forEach(([x,y,r],i)=>{
+  const g=el('g',{class:'punto',style:`transition-delay:${1.8+i*.15}s`},pl);
+  el('circle',{cx:x,cy:y,r,fill:'#5a2fc9'},g);el('circle',{cx:x,cy:y,r:r+3,fill:'none',stroke:'#120c08','stroke-width':1},g);
+  el('circle',{cx:x-r/3,cy:y-r/3,r:r/4,fill:'#fff',opacity:.7},g)});
+
+/* ---- Carta que gira ---- */
+document.getElementById('tarjeta').addEventListener('click',e=>e.currentTarget.classList.toggle('vuelta'));
+
 /* ---- Aparecer al hacer scroll ---- */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');if(e.target.id==='arbol')e.target.classList.add('vivo')}}),{threshold:.2});
-document.querySelectorAll('.aparece,#arbol').forEach(x=>io.observe(x));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visto');if(e.target.id==='arbol'||e.target.id==='plano')e.target.classList.add('vivo')}}),{threshold:.2});
+document.querySelectorAll('.aparece,#arbol,#plano').forEach(x=>io.observe(x));
 </script>
 </body>
 </html>
